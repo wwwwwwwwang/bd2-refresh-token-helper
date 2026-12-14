@@ -41,10 +41,10 @@ jobs:
           java-version: '17'
 
       - name: 校验 Gradle Wrapper
-        uses: gradle/actions/wrapper-validation@v4
+        uses: gradle/actions/wrapper-validation@v5
 
       - name: 设置 Gradle 缓存
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: 校验版本与签名配置
         id: metadata
@@ -98,7 +98,7 @@ jobs:
           )
 
       - name: 上传正式构建产物
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: bd2-refresh-token-helper-v${{ steps.metadata.outputs.version }}
           path: release/*
